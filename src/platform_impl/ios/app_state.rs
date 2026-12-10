@@ -434,6 +434,8 @@ pub(crate) fn set_key_window(mtm: MainThreadMarker, window: &Retained<WinitUIWin
         },
     }
     drop(this);
+    // Put the window on the app's UIKit window scene first (scene.rs).
+    super::scene::attach(mtm, window);
     window.makeKeyAndVisible();
 }
 
@@ -490,6 +492,8 @@ pub fn did_finish_launching(mtm: MainThreadMarker) {
         window.setRootViewController(None);
         window.setRootViewController(controller.as_deref());
 
+        // Put the window on the app's UIKit window scene first (scene.rs).
+        super::scene::attach(mtm, &window);
         window.makeKeyAndVisible();
     }
 
@@ -502,6 +506,8 @@ pub fn did_finish_launching(mtm: MainThreadMarker) {
     // the above window dance hack, could possibly trigger new windows to be created.
     // we can just set those windows up normally, as they were created after didFinishLaunching
     for window in windows {
+        // Put the window on the app's UIKit window scene first (scene.rs).
+        super::scene::attach(mtm, &window);
         window.makeKeyAndVisible();
     }
 }

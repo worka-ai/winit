@@ -186,6 +186,17 @@ impl<T: 'static> EventLoop<T> {
                 app_state::did_finish_launching(mtm);
             },
         );
+        // UIKit scene lifecycle (required from iOS 27), see scene.rs.
+        let _scene_will_connect_observer = create_observer(
+            &center,
+            // `scene:willConnectToSession:options:`
+            &objc2_foundation::NSString::from_str("UISceneWillConnectNotification"),
+            move |notification| {
+                if let Some(scene) = unsafe { notification.object() } {
+                    super::scene::scene_will_connect(&scene);
+                }
+            },
+        );
         let _did_become_active_observer = create_observer(
             &center,
             // `applicationDidBecomeActive:`

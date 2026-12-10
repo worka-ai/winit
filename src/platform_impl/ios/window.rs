@@ -81,6 +81,8 @@ impl WinitUIWindow {
         view_controller: &UIViewController,
     ) -> Retained<Self> {
         let this: Retained<Self> = unsafe { msg_send_id![mtm.alloc(), initWithFrame: frame] };
+        // Remembered so the app's UIKit window scene can take it (scene.rs).
+        super::scene::remember(&this);
 
         this.setRootViewController(Some(view_controller));
 
