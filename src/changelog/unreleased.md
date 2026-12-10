@@ -39,3 +39,9 @@ The migration guide could reference other migration examples in the current
 changelog entry.
 
 ## Unreleased
+
+### Fixed
+
+- On iOS, put windows on the app's window scene when the app declares a scene in its
+  `Info.plist` (`UIApplicationSceneManifest`), so apps run on iOS 27, which requires the UIKit
+  scene lifecycle.
